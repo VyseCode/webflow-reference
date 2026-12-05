@@ -1,0 +1,2 @@
+import Designer from "@/components/designer";
+export default async function DesignerPage({ searchParams }: { searchParams: Promise<{ project?: string }> }) { const { project } = await searchParams; return <Designer projectId={project ?? ""} />; }

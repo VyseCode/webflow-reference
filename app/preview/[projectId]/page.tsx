@@ -1,0 +1,2 @@
+import Preview from "@/components/preview";
+export default async function PreviewPage({ params, searchParams }: { params: Promise<{ projectId: string }>; searchParams: Promise<{ page?: string }> }) { const [{ projectId }, { page }] = await Promise.all([params, searchParams]); return <Preview projectId={projectId} pageId={page ?? ""} />; }

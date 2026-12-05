@@ -1,0 +1,2 @@
+import CMSManager from "@/components/cms-manager";
+export default async function CMSPage({ searchParams }: { searchParams: Promise<{ project?: string }> }) { const { project } = await searchParams; return <CMSManager initialProjectId={project ?? ""} />; }

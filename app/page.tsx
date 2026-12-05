@@ -1,0 +1,2 @@
+import Dashboard from "@/components/dashboard";
+export default async function Home({ searchParams }: { searchParams: Promise<{ new?: string }> }) { const { new: create } = await searchParams; return <Dashboard createInitially={create === "1"} />; }

@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Icon } from "@/components/icon";
+
+export default function Sidebar() {
+  const path = usePathname();
+  const router = useRouter();
+  return <aside className="sidebar"><Link href="/" className="brand"><span className="brand-mark"><span/></span><span>forma<span className="brand-dot">.</span></span></Link><div className="workspace-switch"><div className="workspace-icon">S</div><div><strong>Studio North</strong><small>Workspace</small></div><span className="switch-caret">⌄</span></div><div className="side-label">WORKSPACE</div><nav className="side-nav"><Link className={path === "/" ? "active" : ""} href="/"><Icon name="grid"/>Overview</Link><Link className={path.startsWith("/designer") ? "active" : ""} href="/designer"><Icon name="layers"/>Designer<span className="nav-shortcut">⌘ E</span></Link><Link className={path.startsWith("/cms") ? "active" : ""} href="/cms"><Icon name="database"/>CMS</Link></nav><div className="side-label sites-label">YOUR SITES <button aria-label="Add site" onClick={() => router.push("/?new=1")}><Icon name="plus"/></button></div><div className="site-nav"><Link href="/designer"><span className="site-swatch swatch-lime"/>Morrow Studio</Link><Link href="/designer"><span className="site-swatch swatch-lilac"/>Morrow Journal</Link><Link href="/designer"><span className="site-swatch swatch-peach"/>Forma Template</Link></div><div className="sidebar-bottom"><div className="plan-card"><div className="plan-card-top"><span>YOUR PLAN</span><span className="plan-pill">FREE</span></div><strong>Explore what’s possible</strong><p>Bring your next idea to life with Forma.</p><button>Explore plans <Icon name="arrow"/></button></div><div className="profile-row"><div className="avatar">AK</div><div><strong>Alex Kim</strong><small>Personal workspace</small></div><Icon name="more"/></div></div></aside>;
+}
